@@ -1,0 +1,43 @@
+name: SmartFlickKeyboard
+options:
+  bundleIdPrefix: com.smartflick
+  deploymentTarget:
+    iOS: "16.0"
+  xcodeVersion: "15.0"
+  defaultConfig: Release
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    TARGETED_DEVICE_FAMILY: "1"
+    DEVELOPMENT_TEAM: ""
+
+targets:
+  SmartFlickKeyboard:
+    type: application
+    platform: iOS
+    sources:
+      - path: SmartFlickKeyboard/App
+      - path: SmartFlickKeyboard/Resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.smartflick.keyboard
+        INFOPLIST_FILE: SmartFlickKeyboard/Resources/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_STYLE: Automatic
+        PRODUCT_NAME: SmartFlickKeyboard
+    dependencies:
+      - target: KeyboardExtension
+
+  KeyboardExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: KeyboardExtension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.smartflick.keyboard.extension
+        INFOPLIST_FILE: KeyboardExtension/Resources/Info.plist
+        CODE_SIGN_STYLE: Automatic
+        PRODUCT_NAME: KeyboardExtension
+        SKIP_INSTALL: true
